@@ -3,255 +3,268 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0d2b1d" />
-  <title>Ganty Project Index · Christmas Edition</title>
+  <meta name="theme-color" content="#081a11" />
+  <title>Ganty Project Index · Christmas Workshop</title>
   <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <style>
     :root {
-      --green-dark:#0b2619;
-      --green:#13422b;
-      --green-mid:#1d5c3d;
-      --green-soft:#e8f2ec;
+      --bg-deep:#071910;
+      --green-card:#0e2e1e;
+      --green-elevated:#143e29;
+      --green-bright:#1d583b;
       --red:#b81d24;
-      --red-dark:#871217;
-      --red-soft:#fbeaea;
+      --red-deep:#851116;
+      --red-bright:#dc2f37;
       --white:#ffffff;
-      --snow:#f7faf8;
-      --ink:#12241a;
-      --muted:#586e61;
-      --line:#d5e2da;
-      --shadow:0 16px 38px rgba(11,38,25,.12);
+      --white-muted:rgba(255,255,255,.78);
+      --white-soft:rgba(255,255,255,.14);
+      --white-border:rgba(255,255,255,.24);
+      --shadow:0 20px 50px rgba(0,0,0,.45);
     }
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:96px}
-    body{margin:0;background:var(--snow);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:
+        radial-gradient(circle at 18% 12%,rgba(184,29,36,.24) 0%,transparent 42%),
+        radial-gradient(circle at 85% 22%,rgba(29,88,59,.45) 0%,transparent 48%),
+        var(--bg-deep);
+      color:var(--white);
+      font-family:'DM Sans',sans-serif;
+      overflow-x:hidden;
+    }
     button,input,a{font:inherit}
     a{color:inherit;text-decoration:none}
     ::selection{background:var(--red);color:var(--white)}
     ::-webkit-scrollbar{width:9px}
-    ::-webkit-scrollbar-track{background:var(--snow)}
-    ::-webkit-scrollbar-thumb{background:#9eb8a8;border-radius:9px}
+    ::-webkit-scrollbar-track{background:var(--bg-deep)}
+    ::-webkit-scrollbar-thumb{background:var(--green-bright);border:2px solid var(--bg-deep);border-radius:9px}
     ::-webkit-scrollbar-thumb:hover{background:var(--red)}
 
     /* Falling Snow */
-    .snow-canvas{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
-    .snowflake{position:absolute;top:-16px;color:var(--white);text-shadow:0 1px 4px rgba(11,38,25,.35);user-select:none;animation:fall linear infinite}
+    .snow-canvas{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+    .snowflake{position:absolute;top:-16px;color:var(--white);text-shadow:0 0 6px rgba(255,255,255,.6);user-select:none;animation:fall linear infinite}
     @keyframes fall{
       0%{transform:translateY(-20px) translateX(0) rotate(0deg)}
       50%{transform:translateY(50vh) translateX(18px) rotate(180deg)}
       100%{transform:translateY(105vh) translateX(-10px) rotate(360deg)}
     }
 
-    /* Holiday String Lights */
+    /* Holiday Lights Wire */
     .lights-bar{
-      height:16px;background:var(--green-dark);display:flex;justify-content:space-around;align-items:center;
-      padding:0 12px;overflow:hidden;border-bottom:2px solid var(--red);position:relative;z-index:35;
+      height:18px;background:#05120b;display:flex;justify-content:space-around;align-items:center;
+      padding:0 10px;overflow:hidden;border-bottom:1.5px solid var(--white-border);position:relative;z-index:45;
     }
-    .bulb{width:8px;height:8px;border-radius:50%;flex-shrink:0;animation:twinkle 2s infinite alternate}
-    .bulb:nth-child(3n+1){background:#ff3b3b;box-shadow:0 0 9px #ff3b3b;animation-delay:0s}
-    .bulb:nth-child(3n+2){background:#ffffff;box-shadow:0 0 9px #ffffff;animation-delay:.65s}
-    .bulb:nth-child(3n+3){background:#38e07b;box-shadow:0 0 9px #38e07b;animation-delay:1.3s}
-    @keyframes twinkle{0%{opacity:.45;transform:scale(.85)}100%{opacity:1;transform:scale(1.18)}}
+    .bulb{width:8px;height:8px;border-radius:50%;flex-shrink:0;animation:twinkle 1.9s infinite alternate}
+    .bulb:nth-child(3n+1){background:#ff3b3b;box-shadow:0 0 10px #ff3b3b;animation-delay:0s}
+    .bulb:nth-child(3n+2){background:#ffffff;box-shadow:0 0 10px #ffffff;animation-delay:.6s}
+    .bulb:nth-child(3n+3){background:#34e87a;box-shadow:0 0 10px #34e87a;animation-delay:1.2s}
+    @keyframes twinkle{0%{opacity:.4;transform:scale(.85)}100%{opacity:1;transform:scale(1.2)}}
 
-    /* Sticky Green & Red Masthead */
-    .masthead{
-      height:74px;padding:0 clamp(18px,4vw,58px);display:flex;align-items:center;justify-content:space-between;
-      border-bottom:2px solid var(--green-mid);background:var(--green);color:var(--white);position:sticky;top:0;z-index:30;
-      box-shadow:0 6px 24px rgba(11,38,25,.18)
+    /* Compact Top Bar */
+    .topbar{
+      height:66px;padding:0 clamp(16px,3.5vw,44px);display:flex;align-items:center;justify-content:space-between;
+      background:rgba(14,46,30,.92);backdrop-filter:blur(14px);
+      border-bottom:1.5px solid var(--white-border);position:sticky;top:0;z-index:40;
     }
-    .brand{display:flex;align-items:center;gap:12px;font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.04em;font-size:17px;color:var(--white)}
+    .brand{display:flex;align-items:center;gap:12px;font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.03em;font-size:16px}
     .brand-mark{
-      width:38px;height:38px;border-radius:11px;background:var(--red);color:var(--white);
-      display:grid;place-items:center;font-size:18px;border:2px solid rgba(255,255,255,.35);position:relative
+      width:36px;height:36px;border-radius:10px;background:var(--red);color:var(--white);
+      display:grid;place-items:center;font-size:17px;border:1.5px solid var(--white);box-shadow:0 4px 12px rgba(0,0,0,.3)
     }
-    .brand small{display:block;font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:.18em;color:#bfe0cc;font-weight:800;margin-top:2px}
-    .mast-links{display:flex;align-items:center;gap:24px;color:#d6ebe0;font-size:12px;font-weight:700}
-    .mast-links a:hover{color:var(--white);text-decoration:underline;text-underline-offset:4px}
-    .mast-right{display:flex;align-items:center;gap:10px}
-    .snow-toggle{
-      border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:var(--white);border-radius:99px;
-      padding:7px 12px;font-size:10px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:5px;transition:.2s
+    .brand small{display:block;font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:.18em;color:var(--white-muted);font-weight:700;margin-top:1px}
+    .topbar-controls{display:flex;align-items:center;gap:10px}
+    .pill-btn{
+      border:1.5px solid var(--white-border);background:var(--green-elevated);color:var(--white);
+      border-radius:99px;padding:7px 13px;font-size:11px;font-weight:800;cursor:pointer;
+      display:inline-flex;align-items:center;gap:6px;transition:.18s
     }
-    .snow-toggle:hover{background:rgba(255,255,255,.22)}
-    .season-label{
-      font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--white);font-weight:800;
-      padding:8px 13px;border-radius:99px;background:var(--red);border:1px solid rgba(255,255,255,.25)
+    .pill-btn:hover{border-color:var(--white);background:var(--red)}
+    .pill-btn.red{background:var(--red);border-color:var(--white)}
+
+    /* New Split-Screen Organization: Left Fixed Tree & Countdown Dock + Right Workshop Shelf */
+    .workshop-shell{
+      max-width:1520px;margin:0 auto;padding:26px clamp(16px,3.2vw,44px) 60px;
+      display:grid;grid-template-columns:340px minmax(0,1fr);gap:26px;align-items:start;
     }
 
-    .page{max-width:1440px;margin:0 auto;padding:30px clamp(16px,3.8vw,54px) 70px}
-
-    /* Rearranged Festive Top Grid: Hero Left + Advent Tree & Countdown Right */
-    .hero-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(350px,.85fr);gap:24px;margin-bottom:26px}
-    .hero-banner{
-      border-radius:24px;padding:clamp(26px,4vw,46px);
-      background:linear-gradient(145deg,var(--red) 0%,var(--red-dark) 100%);
-      color:var(--white);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;
-      border:2px solid #d4383f;box-shadow:var(--shadow)
+    /* Left Column: Advent Tree & Countdown Totem */
+    .tree-dock{
+      position:sticky;top:90px;
+      background:linear-gradient(180deg,var(--green-card) 0%,#0a2316 100%);
+      border:2px solid var(--white-border);border-radius:24px;padding:22px;
+      box-shadow:var(--shadow);display:flex;flex-direction:column;gap:18px;overflow:hidden;
     }
-    .hero-banner::before{
-      content:"";position:absolute;inset:0;
-      background-image:radial-gradient(rgba(255,255,255,.14) 1.5px,transparent 1.5px);
-      background-size:24px 24px;pointer-events:none;opacity:.55
-    }
-    .kicker{
-      display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
-      background:var(--green);color:var(--white);padding:6px 12px;border-radius:99px;
-      font-size:10px;text-transform:uppercase;letter-spacing:.18em;font-weight:800;position:relative;z-index:1;
-      border:1px solid rgba(255,255,255,.25)
-    }
-    h1{font-family:Manrope,sans-serif;font-size:clamp(38px,5.2vw,68px);letter-spacing:-.065em;line-height:1.0;margin:18px 0 14px;position:relative;z-index:1}
-    .hero-banner p{font-size:15px;line-height:1.7;color:#ffe6e7;max-width:560px;margin:0;position:relative;z-index:1}
-    .hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:26px;position:relative;z-index:1}
-    .browse-btn{
-      background:var(--white);color:var(--red-dark);padding:13px 19px;border-radius:11px;
-      font-size:12px;font-weight:800;transition:.2s;box-shadow:0 8px 20px rgba(0,0,0,.2)
-    }
-    .browse-btn:hover{background:var(--green-soft);color:var(--green-dark);transform:translateY(-2px)}
-    .total-note{font-size:11px;color:#ffd2d4;font-weight:700}
-
-    /* Advent Tree + Countdown Card */
-    .advent-card{
-      border:2px solid var(--green-mid);border-radius:24px;background:var(--white);padding:22px;
-      display:grid;grid-template-columns:155px minmax(0,1fr);gap:18px;align-items:center;
-      box-shadow:var(--shadow);position:relative;overflow:hidden
-    }
-    .advent-card::before{
+    .tree-dock::before{
       content:"";position:absolute;top:0;left:0;right:0;height:6px;
-      background:repeating-linear-gradient(45deg,var(--red),var(--red) 12px,var(--white) 12px,var(--white) 24px,var(--green) 24px,var(--green) 36px,var(--white) 36px,var(--white) 48px)
+      background:repeating-linear-gradient(45deg,var(--red),var(--red) 12px,var(--white) 12px,var(--white) 24px,var(--green-bright) 24px,var(--green-bright) 36px,var(--white) 36px,var(--white) 48px)
     }
-    .tree-box{
-      background:linear-gradient(180deg,var(--green-dark) 0%,var(--green) 100%);
-      border-radius:18px;padding:12px 8px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;
-      border:1px solid var(--green-mid);position:relative;height:100%;min-height:245px
+    .dock-header{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+    .dock-tag{
+      font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+      background:var(--red);color:var(--white);padding:5px 10px;border-radius:99px;border:1px solid var(--white)
     }
-    .tree-badge{
-      font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
-      color:var(--white);background:var(--red);padding:4px 8px;border-radius:99px;margin-top:6px;text-align:center
+    .dock-date{font-size:11px;font-weight:800;color:var(--white-muted)}
+
+    .tree-stage{
+      background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.12) 0%,rgba(7,25,16,.7) 75%);
+      border:1.5px dashed var(--white-border);border-radius:18px;padding:16px 10px 14px;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative
     }
-    .star-glow{animation:starPulse 1.8s ease-in-out infinite alternate;transform-origin:100px 26px}
+    .star-glow{animation:starPulse 1.8s ease-in-out infinite alternate;transform-origin:110px 28px}
     @keyframes starPulse{
-      0%{transform:scale(.95);filter:drop-shadow(0 0 4px rgba(255,255,255,.6))}
-      100%{transform:scale(1.1);filter:drop-shadow(0 0 12px rgba(255,255,255,1))}
+      0%{transform:scale(.95);filter:drop-shadow(0 0 5px rgba(255,255,255,.7))}
+      100%{transform:scale(1.12);filter:drop-shadow(0 0 14px rgba(255,255,255,1))}
     }
     .ornament-pop{transition:transform .2s;cursor:pointer}
-    .ornament-pop:hover{transform:scale(1.2)}
-
-    .advent-info{display:flex;flex-direction:column;justify-content:space-between;height:100%;padding-top:4px}
-    .count-kicker{font-size:10px;text-transform:uppercase;letter-spacing:.18em;color:var(--red);font-weight:800}
-    .count-title{font-family:Manrope,sans-serif;font-size:21px;line-height:1.15;letter-spacing:-.04em;font-weight:800;margin-top:6px;color:var(--green-dark)}
-    .date-pill{
-      display:inline-block;margin-top:8px;font-size:10px;color:var(--green);background:var(--green-soft);
-      border:1px solid #c2dcd0;border-radius:99px;padding:5px 10px;font-weight:800
-    }
-    .count-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0}
-    .count-cell{background:var(--red-soft);border:1px solid #f0c9cb;border-radius:10px;text-align:center;padding:10px 3px}
-    .count-number{font-family:Manrope,sans-serif;font-size:clamp(20px,2.3vw,28px);font-weight:800;letter-spacing:-.05em;color:var(--red);line-height:1}
-    .count-label{font-size:8px;text-transform:uppercase;letter-spacing:.1em;color:var(--green-dark);font-weight:800;margin-top:5px}
-    .tree-progress{
-      background:var(--green-soft);border:1px solid #c6dfd1;border-radius:10px;padding:9px 11px;
-      font-size:10px;line-height:1.45;color:var(--green-dark);font-weight:600
-    }
-    .tree-progress strong{color:var(--red)}
-
-    /* Rearranged Category Bar (Horizontal Holiday Ribbon + Search) */
-    .control-bar{
-      background:var(--white);border:2px solid var(--line);border-radius:18px;padding:14px 18px;
-      margin-bottom:24px;box-shadow:0 8px 24px rgba(11,38,25,.05);
-      display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px
-    }
-    .category-pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-    .cat-pill{
-      border:1px solid var(--line);background:var(--snow);color:var(--green-dark);
-      display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:99px;
-      font-size:12px;font-weight:700;cursor:pointer;transition:.18s
-    }
-    .cat-pill:hover{border-color:var(--green);background:var(--green-soft)}
-    .cat-pill.active{background:var(--green);color:var(--white);border-color:var(--green)}
-    .cat-pill.active .pill-count{background:var(--red);color:var(--white)}
-    .pill-count{
-      font-size:10px;font-weight:800;background:var(--white);color:var(--red);
-      padding:2px 7px;border-radius:99px;border:1px solid #e6d5d6
+    .ornament-pop:hover{transform:scale(1.22)}
+    .tree-caption{
+      margin-top:10px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+      color:var(--white);background:var(--red);padding:5px 12px;border-radius:99px;border:1px solid var(--white)
     }
 
-    .search{width:min(310px,100%);height:42px;background:var(--snow);border:1.5px solid var(--line);border-radius:99px;display:flex;align-items:center;gap:9px;padding:0 15px;transition:.2s}
-    .search:focus-within{border-color:var(--red);background:var(--white);box-shadow:0 0 0 3px rgba(184,29,36,.12)}
-    .search input{border:0;outline:0;background:transparent;width:100%;font-size:12px;color:var(--ink)}
-    .search input::placeholder{color:#81968a}
+    .countdown-box{
+      background:var(--red-deep);border:1.5px solid var(--white);border-radius:16px;padding:15px;
+    }
+    .countdown-label{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--white-muted);text-align:center;margin-bottom:10px}
+    .count-row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+    .count-unit{
+      background:rgba(7,25,16,.55);border:1px solid var(--white-border);border-radius:10px;
+      padding:9px 4px;text-align:center
+    }
+    .count-num{font-family:Manrope,sans-serif;font-size:22px;font-weight:800;color:var(--white);line-height:1}
+    .count-sub{font-size:8px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--white-muted);margin-top:5px}
 
-    .results-meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.12em;margin:0 4px 16px}
+    .dock-note{
+      font-size:11px;line-height:1.55;color:var(--white-muted);
+      background:var(--white-soft);border:1px solid var(--white-border);border-radius:12px;padding:11px 13px
+    }
+    .dock-note strong{color:var(--white)}
 
-    /* 3-Column Gift-Wrapped Project Grid */
-    .category-panel{margin-bottom:34px}
-    .category-header{
-      display:flex;align-items:center;gap:12px;margin-bottom:14px;padding-bottom:10px;
-      border-bottom:2px dashed #cfe0d6
-    }
-    .category-title-icon{
-      width:36px;height:36px;border-radius:11px;background:var(--red);color:var(--white);
-      display:grid;place-items:center;font-size:17px;box-shadow:0 4px 10px rgba(184,29,36,.22)
-    }
-    .section-title{font-family:Manrope,sans-serif;font-size:22px;letter-spacing:-.04em;line-height:1.1;font-weight:800;margin:0;color:var(--green-dark)}
-    .project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-    .project-card{
-      background:var(--white);border:1.5px solid var(--line);border-radius:16px;padding:18px;min-height:184px;
-      display:flex;flex-direction:column;transition:transform .18s,border-color .18s,box-shadow .18s;position:relative;overflow:hidden
-    }
-    .project-card::before{
-      content:"";position:absolute;top:0;left:0;right:0;height:4px;
-      background:linear-gradient(90deg,var(--green) 0%,var(--green) 50%,var(--red) 50%,var(--red) 100%)
-    }
-    .project-card:hover{transform:translateY(-3px);border-color:var(--green-mid);box-shadow:0 12px 28px rgba(11,38,25,.1)}
-    .project-top{display:flex;gap:12px;align-items:flex-start}
-    .project-icon{
-      width:38px;height:38px;display:grid;place-items:center;flex-shrink:0;border-radius:10px;
-      background:var(--green-soft);color:var(--green);font-size:17px;border:1px solid #cce0d4
-    }
-    .project-title{font-family:Manrope,sans-serif;font-size:15px;font-weight:800;line-height:1.3;letter-spacing:-.025em;color:var(--green-dark);margin:0}
-    .project-category{font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--red);font-weight:800;margin-top:4px}
-    .project-description{font-size:12px;line-height:1.55;color:var(--muted);margin:12px 0 16px}
-    .project-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:auto}
-    .project-actions a,.project-actions button{border-radius:9px;padding:8px 12px;font-size:11px;font-weight:800;cursor:pointer;transition:.18s}
-    .open-external{background:var(--green);color:var(--white)}
-    .open-external:hover{background:var(--red);transform:translateY(-1px)}
-    .open-embedded{background:var(--white);color:var(--red);border:1.5px solid #ebc5c7}
-    .open-embedded:hover{background:var(--red-soft);transform:translateY(-1px)}
+    /* Right Column: Workshop Command Header + Tabbed / Shelf View */
+    .workshop-main{min-width:0;display:flex;flex-direction:column;gap:20px}
 
-    .empty-state{grid-column:1/-1;text-align:center;padding:55px 20px;background:var(--white);border:2px dashed #c8dad0;border-radius:16px}
-    .footer{border-top:3px solid var(--red);padding:28px 20px;text-align:center;color:#d6ebe0;font-size:11px;background:var(--green-dark)}
-    .footer strong{color:var(--white);letter-spacing:.14em}
+    .command-deck{
+      background:linear-gradient(135deg,var(--red) 0%,var(--red-deep) 100%);
+      border:2px solid var(--white);border-radius:24px;padding:clamp(22px,3vw,32px);
+      box-shadow:var(--shadow);position:relative;overflow:hidden
+    }
+    .command-deck::after{
+      content:"❄";position:absolute;right:22px;top:-14px;font-size:150px;
+      color:rgba(255,255,255,.08);pointer-events:none;line-height:1
+    }
+    .deck-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;position:relative;z-index:1}
+    .deck-title{font-family:Manrope,sans-serif;font-size:clamp(28px,3.8vw,44px);font-weight:800;letter-spacing:-.05em;line-height:1.02;margin:0}
+    .deck-sub{font-size:13px;color:rgba(255,255,255,.88);margin:8px 0 0;max-width:540px;line-height:1.55}
 
-    .viewer-backdrop{position:fixed;inset:0;z-index:100;background:rgba(11,38,25,.82);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:clamp(8px,2vw,24px)}
-    .viewer-window{width:min(1500px,100%);height:min(92vh,1000px);background:var(--white);border:2px solid var(--green-mid);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 100px rgba(0,0,0,.45)}
-    .viewer-toolbar{display:flex;align-items:center;gap:12px;padding:12px 15px;background:var(--green);color:var(--white);border-bottom:2px solid var(--red);min-height:58px}
-    .viewer-title{font-weight:800;color:var(--white);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;font-size:13px}
-    .viewer-toolbar button,.viewer-toolbar a{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:var(--white);border-radius:8px;padding:8px 11px;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer}
-    .viewer-toolbar button:hover,.viewer-toolbar a:hover{background:var(--red);border-color:var(--red)}
+    .search-bar{
+      width:min(330px,100%);height:44px;background:var(--green-card);border:1.5px solid var(--white);
+      border-radius:12px;display:flex;align-items:center;gap:10px;padding:0 14px;box-shadow:0 6px 18px rgba(0,0,0,.25)
+    }
+    .search-bar input{border:0;outline:0;background:transparent;width:100%;color:var(--white);font-size:13px;font-weight:600}
+    .search-bar input::placeholder{color:rgba(255,255,255,.6)}
+
+    /* Folder-Style Category Tabs */
+    .folder-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;position:relative;z-index:1}
+    .folder-tab{
+      border:1.5px solid var(--white-border);background:rgba(7,25,16,.45);color:var(--white);
+      padding:9px 14px;border-radius:11px;font-size:12px;font-weight:800;cursor:pointer;
+      display:inline-flex;align-items:center;gap:8px;transition:.18s
+    }
+    .folder-tab:hover{background:var(--green-elevated);border-color:var(--white)}
+    .folder-tab.active{background:var(--white);color:var(--red-deep);border-color:var(--white);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+    .folder-tab.active .tab-badge{background:var(--green-card);color:var(--white)}
+    .tab-badge{
+      font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;
+      background:var(--red);color:var(--white)
+    }
+
+    /* Section & Project Cards (Dark Green & Red Cards with Crisp White Detailing) */
+    .meta-strip{
+      display:flex;justify-content:space-between;align-items:center;padding:0 4px;
+      font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--white-muted)
+    }
+    .shelf-group{
+      background:rgba(14,46,30,.68);border:1.5px solid var(--white-border);border-radius:22px;padding:20px;
+      margin-bottom:20px
+    }
+    .shelf-head{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      padding-bottom:14px;margin-bottom:16px;border-bottom:1.5px dashed var(--white-border)
+    }
+    .shelf-title-wrap{display:flex;align-items:center;gap:12px}
+    .shelf-badge{
+      width:38px;height:38px;border-radius:11px;background:var(--red);border:1.5px solid var(--white);
+      display:grid;place-items:center;font-size:18px
+    }
+    .shelf-title{font-family:Manrope,sans-serif;font-size:21px;font-weight:800;margin:0;letter-spacing:-.03em}
+    .shelf-count{font-size:11px;font-weight:800;color:var(--white-muted);background:var(--white-soft);padding:5px 11px;border-radius:99px;border:1px solid var(--white-border)}
+
+    .cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:14px}
+    .gift-card{
+      background:linear-gradient(165deg,var(--green-elevated) 0%,var(--green-card) 100%);
+      border:1.5px solid var(--white-border);border-radius:16px;padding:17px;
+      display:flex;flex-direction:column;transition:transform .18s,border-color .18s,box-shadow .18s;position:relative
+    }
+    .gift-card:hover{
+      transform:translateY(-3px);border-color:var(--white);
+      box-shadow:0 14px 30px rgba(0,0,0,.38)
+    }
+    .gift-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .gift-title{font-family:Manrope,sans-serif;font-size:15px;font-weight:800;line-height:1.3;color:var(--white);margin:0}
+    .gift-tag{
+      flex-shrink:0;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+      background:var(--red);color:var(--white);padding:4px 8px;border-radius:6px;border:1px solid rgba(255,255,255,.5)
+    }
+    .gift-desc{font-size:12px;line-height:1.55;color:var(--white-muted);margin:11px 0 16px}
+    .gift-actions{display:flex;gap:8px;margin-top:auto}
+    .btn-launch{
+      flex:1;text-align:center;background:var(--red);color:var(--white);border:1.5px solid var(--white);
+      border-radius:9px;padding:8px 12px;font-size:11px;font-weight:800;transition:.18s
+    }
+    .btn-launch:hover{background:var(--red-bright);transform:translateY(-1px)}
+    .btn-preview{
+      background:transparent;color:var(--white);border:1.5px solid var(--white-border);
+      border-radius:9px;padding:8px 12px;font-size:11px;font-weight:800;cursor:pointer;transition:.18s
+    }
+    .btn-preview:hover{border-color:var(--white);background:var(--white-soft)}
+
+    .empty-box{
+      text-align:center;padding:54px 20px;background:var(--green-card);
+      border:2px dashed var(--white-border);border-radius:20px
+    }
+    .footer{
+      border-top:1.5px solid var(--white-border);background:#05120b;
+      padding:26px 20px;text-align:center;font-size:11px;color:var(--white-muted)
+    }
+    .footer strong{color:var(--white);letter-spacing:.15em}
+
+    /* Embedded Viewer Modal */
+    .viewer-backdrop{position:fixed;inset:0;z-index:100;background:rgba(4,14,9,.86);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:clamp(8px,2vw,24px)}
+    .viewer-window{width:min(1500px,100%);height:min(92vh,1000px);background:var(--green-card);border:2px solid var(--white);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 100px rgba(0,0,0,.6)}
+    .viewer-toolbar{display:flex;align-items:center;gap:12px;padding:12px 15px;background:var(--red);color:var(--white);border-bottom:1.5px solid var(--white);min-height:58px}
+    .viewer-title{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;font-size:13px}
+    .viewer-toolbar button,.viewer-toolbar a{border:1.5px solid var(--white);background:var(--green-card);color:var(--white);border-radius:8px;padding:8px 11px;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer}
+    .viewer-toolbar button:hover,.viewer-toolbar a:hover{background:var(--white);color:var(--red-deep)}
     .viewer-frame{width:100%;height:100%;flex:1;border:0;background:#fff}
-    .viewer-note{font-size:10px;color:var(--muted);padding:8px 14px;background:var(--green-soft);border-top:1px solid var(--line)}
+    .viewer-note{font-size:10px;color:var(--white-muted);padding:8px 14px;background:var(--bg-deep);border-top:1px solid var(--white-border)}
 
-    @media(max-width:1050px){
-      .hero-layout{grid-template-columns:1fr}
-      .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:980px){
+      .workshop-shell{grid-template-columns:1fr}
+      .tree-dock{position:static;display:grid;grid-template-columns:210px 1fr;align-items:center}
+      .dock-header,.dock-note{grid-column:1/-1}
     }
-    @media(max-width:660px){
-      .masthead{height:64px}
-      .mast-links,.season-label{display:none}
-      .page{padding-top:18px}
-      .advent-card{grid-template-columns:1fr}
-      .tree-box{min-height:210px}
-      .search{width:100%}
-      .project-grid{grid-template-columns:1fr}
-      .project-card{min-height:unset}
+    @media(max-width:640px){
+      .tree-dock{grid-template-columns:1fr}
+      .brand small{display:none}
       .viewer-backdrop{padding:0}
       .viewer-window{height:100dvh;border-radius:0}
-      .viewer-toolbar{gap:7px;padding:9px}
-      .viewer-toolbar button,.viewer-toolbar a{padding:8px;font-size:10px}
     }
     @media(prefers-reduced-motion:reduce){
       *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
@@ -352,39 +365,38 @@
     const categoryOrder=Object.keys(projectData);
     const categoryIcons={school:'🎄',games:'🎁',misc:'❄️',oink:'🔔',familiar:'🕯️'};
 
-    // 24 ornament coordinates placed neatly from bottom boughs to upper boughs (Dec 1 -> Dec 24)
+    // 24 ornament coordinates hung from bottom boughs to top boughs (Dec 1 -> Dec 24)
     const ORNAMENT_SPOTS = [
-      { day: 1,  x: 56,  y: 194, color: '#e62e36' },
-      { day: 2,  x: 86,  y: 198, color: '#ffffff' },
-      { day: 3,  x: 114, y: 197, color: '#e62e36' },
-      { day: 4,  x: 144, y: 193, color: '#ffffff' },
-      { day: 5,  x: 68,  y: 175, color: '#ffffff' },
-      { day: 6,  x: 100, y: 178, color: '#e62e36' },
-      { day: 7,  x: 132, y: 175, color: '#ffffff' },
-      { day: 8,  x: 63,  y: 152, color: '#e62e36' },
-      { day: 9,  x: 91,  y: 156, color: '#ffffff' },
-      { day: 10, x: 116, y: 155, color: '#e62e36' },
-      { day: 11, x: 138, y: 151, color: '#ffffff' },
-      { day: 12, x: 75,  y: 132, color: '#ffffff' },
-      { day: 13, x: 101, y: 135, color: '#e62e36' },
-      { day: 14, x: 126, y: 132, color: '#ffffff' },
-      { day: 15, x: 72,  y: 110, color: '#e62e36' },
-      { day: 16, x: 96,  y: 113, color: '#ffffff' },
-      { day: 17, x: 128, y: 110, color: '#e62e36' },
-      { day: 18, x: 82,  y: 91,  color: '#ffffff' },
-      { day: 19, x: 105, y: 94,  color: '#e62e36' },
-      { day: 20, x: 120, y: 90,  color: '#ffffff' },
-      { day: 21, x: 83,  y: 70,  color: '#e62e36' },
-      { day: 22, x: 102, y: 73,  color: '#ffffff' },
-      { day: 23, x: 117, y: 69,  color: '#e62e36' },
-      { day: 24, x: 100, y: 51,  color: '#ffffff' },
+      { day: 1,  x: 62,  y: 212, fill: '#dc2f37', accent: '#ffffff' },
+      { day: 2,  x: 94,  y: 216, fill: '#ffffff', accent: '#b81d24' },
+      { day: 3,  x: 126, y: 215, fill: '#dc2f37', accent: '#ffffff' },
+      { day: 4,  x: 158, y: 211, fill: '#ffffff', accent: '#b81d24' },
+      { day: 5,  x: 75,  y: 191, fill: '#ffffff', accent: '#b81d24' },
+      { day: 6,  x: 110, y: 194, fill: '#dc2f37', accent: '#ffffff' },
+      { day: 7,  x: 145, y: 191, fill: '#ffffff', accent: '#b81d24' },
+      { day: 8,  x: 70,  y: 166, fill: '#dc2f37', accent: '#ffffff' },
+      { day: 9,  x: 100, y: 170, fill: '#ffffff', accent: '#b81d24' },
+      { day: 10, x: 128, y: 169, fill: '#dc2f37', accent: '#ffffff' },
+      { day: 11, x: 152, y: 165, fill: '#ffffff', accent: '#b81d24' },
+      { day: 12, x: 83,  y: 144, fill: '#ffffff', accent: '#b81d24' },
+      { day: 13, x: 111, y: 147, fill: '#dc2f37', accent: '#ffffff' },
+      { day: 14, x: 138, y: 144, fill: '#ffffff', accent: '#b81d24' },
+      { day: 15, x: 80,  y: 120, fill: '#dc2f37', accent: '#ffffff' },
+      { day: 16, x: 106, y: 123, fill: '#ffffff', accent: '#b81d24' },
+      { day: 17, x: 140, y: 120, fill: '#dc2f37', accent: '#ffffff' },
+      { day: 18, x: 91,  y: 99,  fill: '#ffffff', accent: '#b81d24' },
+      { day: 19, x: 115, y: 102, fill: '#dc2f37', accent: '#ffffff' },
+      { day: 20, x: 132, y: 98,  fill: '#ffffff', accent: '#b81d24' },
+      { day: 21, x: 92,  y: 76,  fill: '#dc2f37', accent: '#ffffff' },
+      { day: 22, x: 112, y: 79,  fill: '#ffffff', accent: '#b81d24' },
+      { day: 23, x: 128, y: 75,  fill: '#dc2f37', accent: '#ffffff' },
+      { day: 24, x: 110, y: 55,  fill: '#ffffff', accent: '#b81d24' },
     ];
 
     function AdventTree({ now }) {
-      const month = now.getMonth(); // 11 = December
+      const month = now.getMonth();
       const day = now.getDate();
 
-      // Dec 1-24 adds 1 ornament per day; Dec 25-31 shows all 24 ornaments + the star topper
       let ornamentCount = 0;
       let hasStar = false;
       if (month === 11) {
@@ -393,74 +405,73 @@
       }
 
       return (
-        <div className="tree-box">
-          <svg viewBox="0 0 200 245" width="142" height="175" role="img" aria-label={`Christmas tree with ${ornamentCount} of 24 ornaments${hasStar ? ' and the Christmas star' : ''}`}>
+        <div className="tree-stage">
+          <svg viewBox="0 0 220 265" width="188" height="226" role="img" aria-label={`Christmas tree with ${ornamentCount} of 24 ornaments${hasStar ? ' and the Christmas star' : ''}`}>
             <defs>
-              <linearGradient id="pineTier1" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#26734d" />
-                <stop offset="100%" stopColor="#15472e" />
+              <linearGradient id="evergreenA" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#277950" />
+                <stop offset="100%" stopColor="#12422a" />
               </linearGradient>
-              <linearGradient id="pineTier2" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#2d8258" />
-                <stop offset="100%" stopColor="#185235" />
+              <linearGradient id="evergreenB" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#2f8c5e" />
+                <stop offset="100%" stopColor="#164d31" />
               </linearGradient>
             </defs>
 
-            {/* Tree Trunk */}
-            <rect x="86" y="204" width="28" height="24" rx="4" fill="#5c3821" />
-            {/* Red & White Tree Skirt */}
-            <ellipse cx="100" cy="229" rx="46" ry="8" fill="#b81d24" />
-            <ellipse cx="100" cy="229" rx="34" ry="4.5" fill="#ffffff" opacity="0.85" />
+            {/* Trunk & Red/White Tree Skirt */}
+            <rect x="95" y="222" width="30" height="26" rx="4" fill="#4f2d18" stroke="#ffffff" strokeWidth="1" strokeOpacity="0.4" />
+            <ellipse cx="110" cy="249" rx="52" ry="9" fill="#b81d24" stroke="#ffffff" strokeWidth="1.5" />
+            <ellipse cx="110" cy="249" rx="36" ry="4.5" fill="#ffffff" />
 
-            {/* 4 Layered Evergreen Tiers */}
-            <polygon points="100,126 36,208 164,208" fill="url(#pineTier1)" stroke="#0f3522" strokeWidth="1.5" strokeLinejoin="round" />
-            <polygon points="100,92 46,166 154,166" fill="url(#pineTier2)" stroke="#0f3522" strokeWidth="1.5" strokeLinejoin="round" />
-            <polygon points="100,60 58,122 142,122" fill="url(#pineTier1)" stroke="#0f3522" strokeWidth="1.5" strokeLinejoin="round" />
-            <polygon points="100,32 70,82 130,82" fill="url(#pineTier2)" stroke="#0f3522" strokeWidth="1.5" strokeLinejoin="round" />
+            {/* 4 Evergreen Tiers with Crisp White Snow Rim */}
+            <polygon points="110,136 38,226 182,226" fill="url(#evergreenA)" stroke="#ffffff" strokeWidth="1.5" strokeLinejoin="round" />
+            <polygon points="110,99 50,180 170,180" fill="url(#evergreenB)" stroke="#ffffff" strokeWidth="1.5" strokeLinejoin="round" />
+            <polygon points="110,64 64,132 156,132" fill="url(#evergreenA)" stroke="#ffffff" strokeWidth="1.5" strokeLinejoin="round" />
+            <polygon points="110,34 77,89 143,89" fill="url(#evergreenB)" stroke="#ffffff" strokeWidth="1.5" strokeLinejoin="round" />
 
-            {/* White Snow Garlands */}
-            <path d="M 52 186 Q 100 202 148 186" fill="none" stroke="#ffffff" strokeWidth="2.4" strokeLinecap="round" strokeDasharray="4 5" opacity="0.8" />
-            <path d="M 60 146 Q 100 160 140 146" fill="none" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="4 5" opacity="0.8" />
-            <path d="M 70 105 Q 100 116 130 105" fill="none" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeDasharray="3 5" opacity="0.8" />
+            {/* White Tinsel Garlands */}
+            <path d="M 56 203 Q 110 220 164 203" fill="none" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="4 6" />
+            <path d="M 65 159 Q 110 174 155 159" fill="none" stroke="#ffffff" strokeWidth="2.3" strokeLinecap="round" strokeDasharray="4 6" />
+            <path d="M 76 114 Q 110 126 144 114" fill="none" stroke="#ffffff" strokeWidth="2.1" strokeLinecap="round" strokeDasharray="3 6" />
 
             {/* Daily Ornaments (Dec 1 to Dec 24) */}
             {ORNAMENT_SPOTS.slice(0, ornamentCount).map(o => (
               <g key={o.day} className="ornament-pop">
-                <title>Dec {o.day} Ornament</title>
-                <line x1={o.x} y1={o.y - 7} x2={o.x} y2={o.y - 4} stroke="#ffffff" strokeWidth="1.2" />
-                <circle cx={o.x} cy={o.y} r="5.3" fill={o.color} stroke="#0b2619" strokeWidth="1" />
-                <circle cx={o.x - 1.6} cy={o.y - 1.6} r="1.4" fill={o.color === '#ffffff' ? '#b81d24' : '#ffffff'} opacity="0.85" />
+                <title>December {o.day} Ornament</title>
+                <line x1={o.x} y1={o.y - 8} x2={o.x} y2={o.y - 5} stroke="#ffffff" strokeWidth="1.3" />
+                <circle cx={o.x} cy={o.y} r="5.8" fill={o.fill} stroke="#071910" strokeWidth="1.1" />
+                <circle cx={o.x - 1.7} cy={o.y - 1.7} r="1.5" fill={o.accent} />
               </g>
             ))}
 
-            {/* Tree Topper: Dotted placeholder until Dec 25, glowing Star on Dec 25 */}
+            {/* Tree Topper: Dashed Outline until Dec 25, Glowing Star on Dec 25 */}
             {hasStar ? (
               <g className="star-glow">
                 <title>Christmas Star · Dec 25!</title>
                 <polygon
-                  points="100,8 105.5,20 118,21.5 108.8,30 111.2,42.5 100,36.2 88.8,42.5 91.2,30 82,21.5 94.5,20"
+                  points="110,8 116,21 130,22.8 119.8,32 122.4,46 110,39 97.6,46 100.2,32 90,22.8 104,21"
                   fill="#ffffff"
                   stroke="#b81d24"
-                  strokeWidth="1.8"
+                  strokeWidth="2"
                   strokeLinejoin="round"
                 />
-                <circle cx="100" cy="26" r="4.5" fill="#b81d24" />
+                <circle cx="110" cy="28" r="4.8" fill="#b81d24" />
               </g>
             ) : (
-              <g opacity="0.45">
-                <title>The Star arrives on Dec 25</title>
+              <g opacity="0.6">
+                <title>The Star crowns the tree on Dec 25</title>
                 <polygon
-                  points="100,10 105,21 117,22.5 108,30.5 110.5,42 100,36 89.5,42 92,30.5 83,22.5 95,21"
+                  points="110,10 115.5,22 128.5,23.5 119,32.5 121.5,45 110,38.5 98.5,45 101,32.5 91.5,23.5 104.5,22"
                   fill="none"
                   stroke="#ffffff"
-                  strokeWidth="1.4"
-                  strokeDasharray="2.5 2.5"
+                  strokeWidth="1.6"
+                  strokeDasharray="3 3"
                 />
               </g>
             )}
           </svg>
-          <div className="tree-badge">
-            {hasStar ? '★ Star Placed · Dec 25' : `${ornamentCount} / 24 Ornaments`}
+          <div className="tree-caption">
+            {hasStar ? '★ Star Lit · Dec 25' : `${ornamentCount} / 24 Ornaments Hung`}
           </div>
         </div>
       );
@@ -473,7 +484,7 @@
         size:10+(i%4)*4,
         duration:9+(i%7)*2.2,
         delay:-(i*1.3),
-        opacity:.45+(i%5)*.12,
+        opacity:.5+(i%5)*.1,
         char:i%3===0?'❄':i%3===1?'❅':'•'
       })),[]);
       return <div className="snow-canvas" aria-hidden="true">
@@ -512,128 +523,120 @@
       return <div className="app-shell">
         {snowOn&&<SnowOverlay/>}
         <div className="lights-bar" aria-hidden="true">
-          {Array.from({length:27}).map((_,i)=><span key={i} className="bulb"/>)}
+          {Array.from({length:28}).map((_,i)=><span key={i} className="bulb"/>)}
         </div>
-        <header className="masthead">
-          <a href="#top" className="brand"><span className="brand-mark">G.</span><span>GANTY INDEX<small>CHRISTMAS PROJECT WORKSHOP</small></span></a>
-          <nav className="mast-links"><a href="#advent">Advent Tree</a><a href="#categories">Categories</a><a href="#collection">All Projects</a></nav>
-          <div className="mast-right">
-            <button type="button" className="snow-toggle" onClick={()=>setSnowOn(s=>!s)} title="Toggle snowfall">❄ {snowOn?'Snow On':'Snow Off'}</button>
-            <span className="season-label">Christmas · {target.getFullYear()}</span>
+
+        <header className="topbar">
+          <a href="#top" className="brand">
+            <span className="brand-mark">G.</span>
+            <span>GANTY WORKSHOP<small>CHRISTMAS PROJECT INDEX · {target.getFullYear()}</small></span>
+          </a>
+          <div className="topbar-controls">
+            <button type="button" className="pill-btn" onClick={()=>setSnowOn(s=>!s)}>❄ {snowOn?'Snow On':'Snow Off'}</button>
+            <a href="#shelves" className="pill-btn red">🎁 {total} Projects</a>
           </div>
         </header>
 
-        <main id="top" className="page">
-          <section className="hero-layout">
-            <div className="hero-banner">
-              <div>
-                <div className="kicker">🎄 North Pole Edition · {total} Projects</div>
-                <h1>Unwrapped to be<br/>clicked, played & explored.</h1>
-                <p>Welcome to the holiday workshop—a collection of games, school tools, experiments, and oddities built out of curiosity.</p>
+        <main id="top" className="workshop-shell">
+          {/* Left Sticky Dock: Advent Christmas Tree & Countdown */}
+          <aside className="tree-dock" aria-label="Christmas Tree and Countdown">
+            <div className="dock-header">
+              <span className="dock-tag">🎄 Advent Tree</span>
+              <span className="dock-date">DEC 25</span>
+            </div>
+
+            <AdventTree now={time} />
+
+            <div className="countdown-box">
+              <div className="countdown-label">
+                {diff > 0 ? 'Countdown to Christmas' : '★ Merry Christmas! ★'}
               </div>
-              <div className="hero-actions">
-                <a href="#collection" className="browse-btn">Open the Workshop &nbsp;→</a>
-                <span className="total-note">{categoryOrder.length} festive collections ready to play</span>
+              <div className="count-row">
+                {[[days,'Days'],[hours,'Hrs'],[minutes,'Min'],[seconds,'Sec']].map(([n,label])=>(
+                  <div className="count-unit" key={label}>
+                    <div className="count-num">{String(n).padStart(2,'0')}</div>
+                    <div className="count-sub">{label}</div>
+                  </div>
+                ))}
               </div>
             </div>
 
-            <aside className="advent-card" id="advent">
-              <AdventTree now={time} />
-              <div className="advent-info">
+            <div className="dock-note">
+              {hasStar
+                ? <><strong>The Star has arrived!</strong> All 24 ornaments and the Christmas star are lit for December 25.</>
+                : month===11
+                  ? <><strong>Dec {day}:</strong> {ornamentCount} of 24 ornaments are on the tree. One new ornament hangs each day until the <strong>star</strong> crowns the top on the 25th!</>
+                  : <>Starting <strong>December 1</strong>, a red or white ornament is added every day until the <strong>star</strong> tops the tree on Dec 25.</>
+              }
+            </div>
+          </aside>
+
+          {/* Right Main Workshop: Red Command Deck + Folder Tabs + Green Shelves */}
+          <section className="workshop-main" id="shelves">
+            <div className="command-deck">
+              <div className="deck-top">
                 <div>
-                  <div className="count-kicker">Advent Countdown</div>
-                  <div className="count-title">Christmas Morning</div>
-                  <span className="date-pill">DEC 25 · 12:00 AM</span>
+                  <h1 className="deck-title">Santa’s Project Workshop</h1>
+                  <p className="deck-sub">Browse games, school tools, experiments, and oddities—unwrapped and ready to launch right in your browser.</p>
                 </div>
-
-                {diff>0?(
-                  <div className="count-grid">
-                    {[[days,'Days'],[hours,'Hrs'],[minutes,'Min'],[seconds,'Sec']].map(([n,label])=>(
-                      <div className="count-cell" key={label}>
-                        <div className="count-number">{String(n).padStart(2,'0')}</div>
-                        <div className="count-label">{label}</div>
-                      </div>
-                    ))}
-                  </div>
-                ):(
-                  <div className="count-cell" style={{margin:'14px 0',padding:'14px'}}>
-                    <div className="count-number" style={{fontSize:20}}>Merry Christmas!</div>
-                    <div className="count-label">The tree is complete</div>
-                  </div>
-                )}
-
-                <div className="tree-progress">
-                  {hasStar
-                    ? <><strong>★ The Christmas Star is lit!</strong> All 24 ornaments and the star are on the tree.</>
-                    : month===11
-                      ? <><strong>Day {day} of December:</strong> {ornamentCount} of 24 ornaments hung. A new one appears each day until the <strong>star</strong> crowns the tree on Dec 25!</>
-                      : <>Starting <strong>December 1</strong>, a red or white ornament appears daily until the <strong>star</strong> arrives on Dec 25.</>
-                  }
-                </div>
+                <label className="search-bar">
+                  <span style={{color:'var(--white)',fontWeight:800}}>⌕</span>
+                  <input aria-label="Search projects" placeholder="Search all projects..." value={query} onChange={e=>handleSearch(e.target.value)}/>
+                  {query&&<button onClick={()=>setQuery('')} aria-label="Clear search" style={{border:0,background:'none',color:'var(--white)',fontWeight:800,cursor:'pointer'}}>×</button>}
+                </label>
               </div>
-            </aside>
-          </section>
 
-          <section className="control-bar" id="categories" aria-label="Filter and search projects">
-            <div className="category-pills">
-              <button onClick={()=>setActive('all')} className={'cat-pill '+(active==='all'?'active':'')}>
-                <span>⭐ All Projects</span>
-                <span className="pill-count">{total}</span>
-              </button>
-              {categoryOrder.map(key=>(
-                <button key={key} onClick={()=>setActive(key)} className={'cat-pill '+(active===key?'active':'')}>
-                  <span>{categoryIcons[key]} {projectData[key].name}</span>
-                  <span className="pill-count">{projectData[key].items.length}</span>
+              <div className="folder-tabs" role="tablist" aria-label="Project categories">
+                <button onClick={()=>setActive('all')} className={'folder-tab '+(active==='all'?'active':'')}>
+                  <span>⭐ Everything</span>
+                  <span className="tab-badge">{total}</span>
                 </button>
-              ))}
-            </div>
-            <label className="search">
-              <span style={{color:'var(--red)',fontWeight:800}}>⌕</span>
-              <input aria-label="Search projects" placeholder="Search workshop..." value={query} onChange={e=>handleSearch(e.target.value)}/>
-              {query&&<button onClick={()=>setQuery('')} aria-label="Clear search" style={{border:0,background:'none',color:'var(--red)',fontWeight:800,cursor:'pointer'}}>×</button>}
-            </label>
-          </section>
-
-          <section id="collection">
-            <div className="results-meta">
-              <span>{active==='all'?'ALL WORKSHOP COLLECTIONS':projectData[active].name.toUpperCase()}</span>
-              <span>{filtered.reduce((n,c)=>n+c.items.length,0)} GIFTS FOUND</span>
+                {categoryOrder.map(key=>(
+                  <button key={key} onClick={()=>setActive(key)} className={'folder-tab '+(active===key?'active':'')}>
+                    <span>{categoryIcons[key]} {projectData[key].name}</span>
+                    <span className="tab-badge">{projectData[key].items.length}</span>
+                  </button>
+                ))}
+              </div>
             </div>
 
-            {filtered.length?filtered.map((cat,index)=>(
-              <section key={cat.key} className="category-panel">
-                <div className="category-header">
-                  <div className="category-title-icon">{categoryIcons[cat.key]||'🎄'}</div>
-                  <div>
-                    <h2 className="section-title">{cat.name}</h2>
-                    <p style={{fontSize:11,color:'var(--muted)',margin:'2px 0 0'}}>{cat.items.length} {cat.items.length===1?'project':'projects'}</p>
+            <div className="meta-strip">
+              <span>{active==='all'?'ALL WORKSHOP SHELVES':projectData[active].name.toUpperCase()}</span>
+              <span>{filtered.reduce((n,c)=>n+c.items.length,0)} ITEMS READY</span>
+            </div>
+
+            {filtered.length?filtered.map(cat=>(
+              <section key={cat.key} className="shelf-group">
+                <div className="shelf-head">
+                  <div className="shelf-title-wrap">
+                    <div className="shelf-badge">{categoryIcons[cat.key]||'🎄'}</div>
+                    <h2 className="shelf-title">{cat.name}</h2>
                   </div>
+                  <span className="shelf-count">{cat.items.length} {cat.items.length===1?'project':'projects'}</span>
                 </div>
-                <div className="project-grid">
-                  {cat.items.map((item,i)=>(
-                    <article key={item.title} className="project-card">
-                      <div className="project-top">
-                        <div className="project-icon">{['🎄','🎁','❄','🔔','🕯️','⛄'][(i+index*2)%6]}</div>
-                        <div>
-                          <h3 className="project-title">{item.title}</h3>
-                          <div className="project-category">{cat.name}</div>
-                        </div>
+
+                <div className="cards-grid">
+                  {cat.items.map(item=>(
+                    <article key={item.title} className="gift-card">
+                      <div className="gift-card-top">
+                        <h3 className="gift-title">{item.title}</h3>
+                        <span className="gift-tag">{cat.actionText}</span>
                       </div>
-                      <p className="project-description">{item.description}</p>
-                      <div className="project-actions">
-                        <a className="open-external" href={item.link} target="_blank" rel="noopener noreferrer">{cat.actionText} project ↗</a>
-                        <button className="open-embedded" type="button" onClick={()=>setSelectedProject(item)}>Open here ↗</button>
+                      <p className="gift-desc">{item.description}</p>
+                      <div className="gift-actions">
+                        <a className="btn-launch" href={item.link} target="_blank" rel="noopener noreferrer">{cat.actionText} ↗</a>
+                        <button className="btn-preview" type="button" onClick={()=>setSelectedProject(item)}>Preview</button>
                       </div>
                     </article>
                   ))}
                 </div>
               </section>
             )):(
-              <div className="empty-state">
-                <div style={{fontSize:32,color:'var(--red)',marginBottom:10}}>❄</div>
-                <h3 style={{fontWeight:800,color:'var(--green-dark)',margin:'0 0 6px'}}>No matching gifts in the workshop</h3>
-                <p style={{fontSize:12,color:'var(--muted)',margin:'0 0 16px'}}>Try a different search term or browse all categories.</p>
-                <button className="open-external" style={{border:0,padding:'11px 18px',borderRadius:10,cursor:'pointer'}} onClick={()=>{setQuery('');setActive('all')}}>Reset Filters</button>
+              <div className="empty-box">
+                <div style={{fontSize:34,marginBottom:10}}>❄</div>
+                <h3 style={{fontWeight:800,margin:'0 0 6px'}}>No matching projects found</h3>
+                <p style={{fontSize:12,color:'var(--white-muted)',margin:'0 0 16px'}}>Try another search term or switch back to all shelves.</p>
+                <button className="pill-btn red" onClick={()=>{setQuery('');setActive('all')}}>Show All Projects</button>
               </div>
             )}
           </section>
@@ -655,8 +658,8 @@
 
         <footer className="footer">
           <strong>GANTY PROJECT INDEX · CHRISTMAS WORKSHOP</strong>
-          <div style={{marginTop:7}}>A collection of things made out of curiosity. Merry Christmas!</div>
-          <a href="#top" style={{display:'inline-block',marginTop:13,color:'var(--white)',background:'var(--red)',padding:'7px 14px',borderRadius:99,fontWeight:800}}>Back to top ↑</a>
+          <div style={{marginTop:7}}>Built out of curiosity · Merry Christmas!</div>
+          <a href="#top" className="pill-btn red" style={{marginTop:14}}>Back to top ↑</a>
         </footer>
       </div>
     }
